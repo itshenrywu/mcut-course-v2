@@ -10,7 +10,7 @@ export const api_sha = ref(localStorage.getItem('mcv2-api-sha') || '')
 function savePreMap(data) {
 	const map = {}
 	for (const [key, value] of Object.entries(data || {})) {
-		if (key !== 'announcement' && value && typeof value === 'object') map[key] = value
+		if (value && typeof value === 'object' && !Array.isArray(value)) map[key] = value
 	}
 	api_sha.value = typeof data?.sha === 'string' ? data.sha : ''
 	localStorage.setItem('mcv2-api-sha', api_sha.value)
@@ -57,5 +57,5 @@ export function usePreItem(key, storage_key) {
 }
 
 export function loadPreInfo(options = {}) {
-	return Promise.all([loadPreMap(options), loadAnnouncement(options)])
+	return Promise.all([loadPreMap(options), loadAnnouncement()])
 }

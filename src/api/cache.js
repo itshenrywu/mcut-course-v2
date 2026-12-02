@@ -1,5 +1,6 @@
 import { attachLoadError } from '@/lib/report'
 import { stageKeyHeaders, reportStageLock } from '@/lib/stage-key'
+import { refreshAnnouncement } from '@/lib/announcement'
 
 const CACHE_TTL_MS = 10 * 60 * 1000
 const CACHE_MAX_SIZE = 30
@@ -13,9 +14,11 @@ export async function fetchJson(url, label = '資料', options = {}) {
 	try {
 		response = await fetch(url, { ...init, headers: { ...stageKeyHeaders(), ...init.headers } })
 	} catch (error) {
+		refreshAnnouncement()
 		throw attachLoadError(error, method, url, 0, error.message)
 	}
 	if (!response.ok) {
+		if (response.status >= 500) refreshAnnouncement()
 		await reportStageLock(response)
 		const error = new Error(`下載${label}失敗: ${response.status}`)
 		error.status = response.status

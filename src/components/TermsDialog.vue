@@ -7,7 +7,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 
 const emit = defineEmits(['agree'])
 
-const open = ref(true)
+// 公告蓋板出現時會先把這裡卸載, 同意過再掛回來不能又打開
+const open = ref(localStorage.getItem('mcv2-terms-agreed') !== '1')
 
 function onAgree() {
 	localStorage.setItem('mcv2-terms-agreed', '1')

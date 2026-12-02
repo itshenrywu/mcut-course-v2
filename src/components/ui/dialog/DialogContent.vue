@@ -10,11 +10,12 @@ const props = defineProps({
 	trapFocus: { type: Boolean, required: false },
 	disableOutsidePointerEvents: { type: Boolean, required: false },
 	showCloseButton: { type: Boolean, default: true },
+	overlayClass: { type: null, default: '' },
 	class: { type: null, default: '' }
 })
 const emits = defineEmits(['escapeKeyDown', 'pointerDownOutside', 'focusOutside', 'interactOutside', 'openAutoFocus', 'closeAutoFocus'])
 
-const delegated_props = reactiveOmit(props, 'class', 'showCloseButton')
+const delegated_props = reactiveOmit(props, 'class', 'showCloseButton', 'overlayClass')
 const forwarded = useForwardPropsEmits(delegated_props, emits)
 
 function onOpenCloseAutoFocus(event) {
@@ -25,7 +26,7 @@ function onOpenCloseAutoFocus(event) {
 
 <template>
 	<DialogPortal>
-		<DialogOverlay />
+		<DialogOverlay :class="props.overlayClass" />
 		<DialogContent
 			data-slot="dialog-content"
 			v-bind="forwarded"
