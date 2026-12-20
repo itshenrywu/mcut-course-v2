@@ -38,7 +38,6 @@ const QUICK_BUTTONS = [{
 	{
 		key: 'ge_practice',
 		title: '永續發展與社會實踐',
-		description: '/ 經典教育與社會實踐',
 		icon: HeartHandshake,
 		lock: {
 			kind: 'ge_practice',
@@ -180,20 +179,27 @@ function isGeneralPracticeCourse(course, categories) {
 	categories.some(category => course.name.includes(category))
 }
 
-function quickButtonName(button, year) {
+function quickButtonText(button, year) {
 	const categories = button.lock?.categories
-	if (categories?.length > 1) return year >= 112 ? categories[0] : categories[1]
-	return button.title
+	if (button.lock?.kind === 'ge_practice') {
+		const [title = categories[0], ...others] = categories.filter(category =>
+			course_index.value.general_courses.some(course => isGeneralPracticeCourse(course, [category]))
+		)
+		return { title, description: others.length ? `及${others.join('、')}` : '' }
+	}
+	if (categories?.length > 1) return { title: year >= 112 ? categories[0] : categories[1], description: button.description }
+	return { title: button.title, description: button.description }
 }
 
 const quick_buttons = computed(() => {
 	const year = Number(selected_term_id.value.split('-')[0])
 	return QUICK_BUTTONS.map(button => {
-		const title = quickButtonName(button, year)
+		const { title, description } = quickButtonText(button, year)
 		const query = quickButtonQuery(button, title)
 		return {
 			...button,
 			title,
+			description,
 			locked: !query,
 			query
 		}
