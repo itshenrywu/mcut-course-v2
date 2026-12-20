@@ -12,7 +12,7 @@ import PageContainer from '@/components/PageContainer.vue'
 			<p class="text-sm leading-relaxed text-color-8">
 				明志科技大學選課小幫手由 107 級工業工程與管理系畢業校友
 				<TextLink href="https://henrywu.tw">Henry Wu</TextLink>
-				開發製作，幫助您輕鬆查詢全校課表，快速進行課程預排與衝堂檢查，還可以查詢畢業學分門檻！
+				開發製作，幫助你輕鬆查詢全校課表，快速進行課程預排與衝堂檢查，還可以查詢畢業學分門檻！
 			</p>
 		</SectionCard>
 

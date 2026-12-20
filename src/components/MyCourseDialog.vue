@@ -150,7 +150,7 @@ function remove() {
 				<p v-if="time_error" class="-mt-2 text-xs text-destructive">{{ time_error }}</p>
 
 				<FilterField label="備註">
-					<Input v-model="remark" :maxlength="REMARK_MAX_LENGTH" class="bg-color-1" placeholder="可填寫教室/老師 (可留空)" aria-label="備註" />
+					<Input v-model="remark" :maxlength="REMARK_MAX_LENGTH" class="bg-color-1" placeholder="可填寫教室 / 老師（可留空）" aria-label="備註" />
 				</FilterField>
 
 				<DialogFooter>

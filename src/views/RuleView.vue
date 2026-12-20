@@ -9,7 +9,7 @@ import { useEnrollTime } from '@/lib/enroll-time'
 import { useFavorite } from '@/lib/favorite'
 import { useRuleFavorite, resyncRuleFavorite, countRuleFavorites, RULE_FAVORITE_MAX } from '@/lib/rule-favorite'
 import { useLocalRef } from '@/lib/storage'
-import { schoolTel } from '@/lib/utils'
+import { schoolTel, spaceText } from '@/lib/utils'
 import { rulePageMeta, NOT_FOUND_META } from '@/config/page-meta'
 import { setPageMeta } from '@/lib/meta'
 import { sendPageView } from '@/lib/analytics'
@@ -165,7 +165,7 @@ function openAll(list) {
 const categories = computed(() => toCategories(detail.value?.rule, selected_sort_mode.value))
 
 const guide_categories = computed(() => toCategories(detail.value?.guide, selected_sort_mode.value)
-	.map(category => ({ ...category, display_name: `修課指引 － ${category.display_name}` })))
+	.map(category => ({ ...category, display_name: `修課指引 - ${category.display_name}` })))
 
 const contact = computed(() => {
 	const [dept_name, staff_name, ext, email] = (detail.value?.contact || []).map(value => (value || '').trim())
@@ -186,9 +186,9 @@ const documents = computed(() => (detail.value?.document || [])
 async function copyText(text, label) {
 	try {
 		await navigator.clipboard.writeText(text)
-		toast.success(`已複製${label}`)
+		toast.success(spaceText(`已複製${label}`))
 	} catch {
-		toast.error(`${label}複製失敗`)
+		toast.error(spaceText(`${label}複製失敗`))
 	}
 }
 
@@ -329,7 +329,7 @@ watch(() => route.path, () => {
 						v-if="not_found"
 						:icon="SearchX"
 						title="找不到這個課程總表"
-						description="總表可能已下架，請重新選擇入學年 / 系所 / 總表"
+						description="總表可能已下架，請重新選擇入學學年度 / 系所 / 總表"
 						container-class="flex-1 px-6 py-24"
 					/>
 
@@ -339,7 +339,7 @@ watch(() => route.path, () => {
 						v-else-if="detail_load_error"
 						:error="detail_load_error"
 						title="課程總表讀取失敗"
-						description="請切換其他入學年 / 系所 / 總表，或稍後再試一次"
+						description="請切換其他入學學年度 / 系所 / 總表，或稍後再試一次"
 						@retry="reloadRuleDetail"
 					/>
 
@@ -351,11 +351,10 @@ watch(() => route.path, () => {
 									<li v-else>須修畢<b class="font-medium">入學課程總表</b>才能畢業。</li>
 								</template>
 								<li>點擊各分類即可展開該分類課程。</li>
-								<li>欲選課前切換<b class="font-medium">欲選課學期</b>，即可查看該學期是否有開課。</li>
+								<li>切換<b class="font-medium">欲選課學期</b>即可查看各課程在該學期有沒有開課。</li>
 								<li><b class="font-medium">此頁面僅提供畢業學分門檻，其他畢業門檻（如路跑、游泳、英文、專業證照等）請見學校及系所規定。</b></li>
 								<li v-if="cross_program">
-									<Badge size="xs" :class="CROSS_DEPT_BADGE_CLASS">外系</Badge>
-									標示表示<b class="font-medium">非入學系所</b>的課程。此標示僅供參考，實際依照開課為準。
+									標有 <Badge size="xs" :class="CROSS_DEPT_BADGE_CLASS">外系</Badge> 的是<b class="font-medium">非入學系所</b>的課程，僅供參考，實際以開課資料為準。
 								</li>
 							</HintList>
 						</SectionCard>
@@ -405,7 +404,7 @@ watch(() => route.path, () => {
 										<Mail />
 										<span class="truncate">{{ contact.email }}</span>
 									</Button>
-									<Button variant="outline" size="sm" class="-ml-px rounded-l-none px-2" aria-label="複製 E-mail" @click="copyText(contact.email, ' E-mail')">
+									<Button variant="outline" size="sm" class="-ml-px rounded-l-none px-2" aria-label="複製 E-mail" @click="copyText(contact.email, 'E-mail')">
 										<Copy />
 									</Button>
 								</div>

@@ -55,9 +55,9 @@ function onClick() {
 				v-if="conflict"
 				class="absolute text-red-500"
 				:class="size_classes.alert"
-				aria-label="與已收藏課程衝堂"
+				aria-label="與收藏的課程衝堂"
 			>
-				<title>與已收藏課程衝堂</title>
+				<title>與收藏的課程衝堂</title>
 			</TriangleAlert>
 		</span>
 	</button>

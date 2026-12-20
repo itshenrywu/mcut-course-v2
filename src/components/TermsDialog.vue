@@ -28,13 +28,13 @@ function onAgree() {
 			@interact-outside.prevent
 		>
 			<DialogHeader>
-				<DialogTitle>關於本站 & 免責聲明</DialogTitle>
+				<DialogTitle>關於本站及免責聲明</DialogTitle>
 			</DialogHeader>
 			<div class="max-h-[60dvh] overflow-y-auto overscroll-contain">
 				<p class="mb-6 text-sm leading-relaxed text-color-8">
 					明志科技大學選課小幫手由 107 級工業工程與管理系畢業校友
 					<TextLink href="https://henrywu.tw">Henry Wu</TextLink>
-					開發製作，非學校官方系統。若對本網站有任何疑慮，請避免使用。
+					開發製作，非學校官方系統。若對本站有任何疑慮，請避免使用。
 				</p>
 				<SourceDisclaimer />
 			</div>

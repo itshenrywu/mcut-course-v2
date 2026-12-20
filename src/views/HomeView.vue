@@ -272,7 +272,7 @@ function onLockedButton() {
 </script>
 
 <template>
-	<LoadingOverlay v-if="loading" text="課表讀取中…" />
+	<LoadingOverlay v-if="loading" text="課程資料讀取中…" />
 
 	<div class="flex flex-col gap-8 px-4 pb-10 md:gap-24 lg:px-0">
 		<h1 class="sr-only">明志科技大學選課小幫手</h1>
@@ -293,7 +293,7 @@ function onLockedButton() {
 						<div class="relative flex-1">
 							<Input
 								v-model="keyword"
-								placeholder="搜尋課程名稱、老師、代碼..."
+								placeholder="搜尋課程名稱、老師、序號…"
 								aria-label="搜尋課程"
 								:disabled="Boolean(load_error)"
 								class="h-14 border-0 text-lg shadow-none focus:ring-0 focus-visible:ring-[3px] focus-visible:ring-inset md:text-lg"
@@ -309,7 +309,7 @@ function onLockedButton() {
 								<template v-else-if="has_results">
 									<template v-if="course_results.length">
 										<div class="flex items-center justify-between bg-color-2/50 px-5 py-2">
-											<p class="text-xs font-medium text-color-6">課程 ({{ course_results.length }})</p>
+											<p class="text-xs font-medium text-color-6">課程（{{ course_results.length }}）</p>
 											<RouterLink
 												class="flex items-center gap-0.5 text-xs text-color-6 hover:text-color-10"
 												:to="{ name: 'course', query: {
@@ -320,7 +320,7 @@ function onLockedButton() {
 												} }"
 												@click="rememberKeyword()"
 											>
-												顯示 {{ course_results.length }} 筆相符課程
+												顯示 {{ course_results.length }} 門符合的課程
 												<ChevronRight class="size-3.5" />
 											</RouterLink>
 										</div>
@@ -336,7 +336,7 @@ function onLockedButton() {
 										</RouterLink>
 									</template>
 									<template v-if="teacher_results.length">
-										<p class="bg-color-2/50 px-5 py-2 text-xs font-medium text-color-6">授課老師 ({{ teacher_results.length }})</p>
+										<p class="bg-color-2/50 px-5 py-2 text-xs font-medium text-color-6">授課老師（{{ teacher_results.length }}）</p>
 										<div class="flex flex-wrap gap-2 px-5 py-3">
 											<RouterLink
 												v-for="teacher in teacher_results"

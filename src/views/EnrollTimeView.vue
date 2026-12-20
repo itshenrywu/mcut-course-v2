@@ -83,16 +83,16 @@ watch(enroll_list, markEnrollTimeSeen, { immediate: true })
 
 		<LoadError v-else-if="load_error" inline :error="load_error" title="選課時間讀取失敗" @retry="loadEnrollTime({ force: true })" />
 
-		<EmptyHint v-else-if="show_empty_hint">目前沒有選課時間資料，請稍後或改天再試</EmptyHint>
+		<EmptyHint v-else-if="show_empty_hint">選課時間尚未公布</EmptyHint>
 
 		<SectionCard title="說明" card-class="p-4">
 			<HintList ordered>
-				<li>四技部必修課程已由系統自動預選，選修課程（如四技通識、專業課程等）須自行選課，外系課程加退選期間才能選課。</li>
+				<li>四技日間部必修課程已由系統自動預選，選修課程（如四技通識、專業課程等）須自行選課，外系課程加退選期間才能選課。</li>
 				<li>選課學分數須介於上下限之間。</li>
 				<li>通識課程每學期限制最多選修兩門。</li>
 				<li>選課完成後，記得要在選課系統的<b class="font-medium">選課確認</b>中檢查是否都有選到。</li>
 				<li>
-					若無登入過校園入口網，選課密碼預設為身分證字號（大寫）。若忘記密碼請洽電算中心
+					若從未登入過校園入口網，選課密碼預設為身分證字號（大寫）。若忘記密碼請洽電算中心
 					<TextLink :href="schoolTel('2263').href">2908-9899#2263</TextLink>。
 				</li>
 				<li>

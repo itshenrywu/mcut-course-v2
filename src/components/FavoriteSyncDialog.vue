@@ -45,7 +45,7 @@ const remote_time_text = computed(() => {
 
 const group_list = computed(() => [
 	{ key: 'local', title: '只在這台裝置', icon: device_icon.value, note: '', ids: local_only_ids.value },
-	{ key: 'remote', title: '只在帳號中有', icon: Cloud, note: remote_time_text.value ? `更新於 ${remote_time_text.value}` : '', ids: remote_only_ids.value },
+	{ key: 'remote', title: '只在帳號中', icon: Cloud, note: remote_time_text.value ? `更新於 ${remote_time_text.value}` : '', ids: remote_only_ids.value },
 	{ key: 'both', title: '兩邊都有', icon: Check, note: '', ids: both_ids.value }
 ].filter(group => group.ids.length))
 
@@ -102,7 +102,7 @@ async function loadCourses(ids) {
 function onConfirm() {
 	const count = selected_count.value
 	resolveConflict(selected_ids.value)
-	toast.success(count ? `已保留 ${count} 門收藏課程` : '已清空收藏課程')
+	toast.success(count ? `已保留 ${count} 門收藏的課程` : '已清除收藏的課程')
 }
 
 watch(conflict_open, open => {

@@ -267,7 +267,7 @@ watch(import_source, () => resetSelection())
 
 					<p class="mb-2 flex items-start gap-1 text-xs text-color-6">
 						<Info class="size-3.5 h-[1lh] shrink-0" />
-						<span>開課資料可能與實際課表有些微差（如老師 / 上課時間），建議等選課結束後再從「學校系統」匯入</span>
+						<span>開課資料可能與實際課表有些微差異（如老師、上課時間），建議等選課結束後再從「學校系統」匯入</span>
 					</p>
 
 					<InlineLoading v-if="loading" text="課程資料讀取中…" container-class="flex-1" />
@@ -315,7 +315,7 @@ watch(import_source, () => resetSelection())
 						<template v-else-if="school_system === 'enroll'">
 							<p class="mb-2 flex items-start gap-1 text-xs text-color-6">
 								<Info class="size-3.5 h-[1lh] shrink-0" />
-								<span>建議等選課結束再使用「學生資訊查詢系統」匯入，才能查看教室位置！</span>
+								<span>建議等選課結束再使用「學生資訊查詢系統」匯入，才能查看教室位置</span>
 							</p>
 							<p class="mb-1 text-xs text-color-6">
 								操作步驟：

@@ -37,7 +37,7 @@ async function copyLink() {
 					建議用外部瀏覽器開啟
 				</DialogTitle>
 				<DialogDescription>
-					你正在 App 內建瀏覽器中使用本網站。收藏與我的課表存在這個瀏覽器裡，離開 App 後可能會遺失，下載課表圖片也可能失敗，也可能無法正常登入後同步資料。
+					你正在 App 的內建瀏覽器中使用本站。收藏與我的課表只存在這個瀏覽器裡，離開 App 後可能會遺失；下載課表圖片與登入同步也可能無法正常運作。
 				</DialogDescription>
 			</DialogHeader>
 			<p class="rounded-md bg-color-2 p-3 text-sm leading-relaxed text-color-8">

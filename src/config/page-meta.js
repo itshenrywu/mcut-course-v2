@@ -5,7 +5,7 @@ const SITE_NAME = '明志科技大學選課小幫手'
 
 export const DEFAULT_META = {
 	title: SITE_NAME,
-	description: '明志科技大學選課小幫手，幫助您輕鬆查詢全校課表，快速進行課程預排與衝堂檢查，還可以查詢畢業學分門檻！'
+	description: '明志科技大學選課小幫手，幫助你輕鬆查詢全校課表，快速進行課程預排與衝堂檢查，還可以查詢畢業學分門檻！'
 }
 
 export const NOT_FOUND_META = {
@@ -16,11 +16,11 @@ export const NOT_FOUND_META = {
 export const PAGE_META = {
 	'/course': {
 		title: `進階搜尋 | ${SITE_NAME}`,
-		description: '可搜尋課程名稱 / 老師 / 課程代碼，也可依課程類別、學分數、上課時間、上課地點等條件進行篩選'
+		description: '可搜尋課程名稱 / 老師 / 序號，也可依課程類別、學分數、上課時間、上課地點等條件進行篩選'
 	},
 	'/favorite': {
 		title: `收藏的課程 | ${SITE_NAME}`,
-		description: '檢視收藏的課程，可切換列表或課表檢視，並檢查收藏課程之間是否衝堂'
+		description: '檢視收藏的課程，可切換列表或課表檢視，並檢查收藏的課程之間是否衝堂'
 	},
 	'/my': {
 		title: `我的課表 | ${SITE_NAME}`,

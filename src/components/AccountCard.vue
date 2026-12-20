@@ -62,7 +62,7 @@ function onLogout() {
 		<ConfirmDialog
 			v-model:open="logout_open"
 			title="確定要登出嗎？"
-			description="登出後也將清除所有設定與收藏的課程"
+			description="登出後將清除搜尋紀錄及設定；收藏的課程與總表、我的課表再次登入後即可恢復。"
 			confirm-text="登出"
 			@confirm="onLogout()"
 		/>

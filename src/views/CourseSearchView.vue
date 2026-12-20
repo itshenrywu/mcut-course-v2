@@ -260,7 +260,7 @@ watch(selected_enroll_type, enroll_type => {
 </script>
 
 <template>
-	<LoadingOverlay v-if="loading" text="課表讀取中…" />
+	<LoadingOverlay v-if="loading" text="課程資料讀取中…" />
 
 	<div class="flex w-full flex-1 flex-col lg:mt-4">
 		<h1 class="sr-only">進階搜尋</h1>
@@ -295,10 +295,10 @@ watch(selected_enroll_type, enroll_type => {
 
 				<template #footer>
 					<HelpDialog button-class="-ml-2">
-						<li>點課程名稱可查看詳細資訊，點課程右側的 <Star class="inline-block size-3.5 align-middle text-color-5" /> 可收藏課程</li>
-						<li>與<b class="font-medium">已收藏課程</b>時間重疊的課程會標示 <TriangleAlert class="inline-block size-3.5 align-middle text-red-500" />，並可設定是否要顯示</li>
-						<li>建議可以先<b class="font-medium">選擇自己的班級後，用「收藏本班必修課」一次收藏整班必修</b>，再去看其他想修的課程</li>
-						<li>如想查詢通識課，開課單位請選「通識中心四技」；如想查詢自選體育課程，開課單位請選「體育組」</li>
+						<li>點課程名稱可查看詳細資訊，點課程右側的 <Star class="inline-block size-3.5 align-middle text-color-5" /> 可收藏課程。</li>
+						<li>與<b class="font-medium">收藏的課程</b>時間重疊的課程會標示 <TriangleAlert class="inline-block size-3.5 align-middle text-red-500" />，並可設定是否要顯示。</li>
+						<li>建議可以先<b class="font-medium">選擇自己的班級後，用「收藏本班必修課」一次收藏整班必修</b>，再去看其他想修的課程。</li>
+						<li>如想查詢通識課，開課單位請選「通識中心四技」；如想查詢自選體育課程，開課單位請選「體育組」。</li>
 					</HelpDialog>
 				</template>
 			</FilterSidebar>
@@ -378,9 +378,9 @@ watch(selected_enroll_type, enroll_type => {
 		<ConfirmDialog
 			v-model:open="clear_favorite_dialog_open"
 			:title="`本學期已有收藏 ${current_term_favorite_count} 門課程`"
-			description="是否要清空這個學期已收藏的課程後，再收藏本班必修課？"
+			description="要先清除這些收藏，再收藏本班必修課嗎？"
 			confirm-text="直接收藏"
-			alt-text="清空後收藏"
+			alt-text="清除後收藏"
 			@confirm="addClassRequiredFavorites()"
 			@alt="clearThenFavoriteClassRequired()"
 		/>

@@ -1,5 +1,6 @@
 import { ref, watch } from 'vue'
 import { useAuth } from '@/lib/auth'
+import { loadErrorInfo } from '@/lib/report'
 import { toast } from '@/components/ui/sonner'
 
 // 本機改動後延遲多久推上伺服器, 期間再有改動就往後延
@@ -14,6 +15,13 @@ const PUSH_RETRY_DELAY = 5 * 1000
 const RESYNC_INTERVAL = 10 * 1000
 
 const { auth_token, is_logged_in } = useAuth()
+
+function syncErrorMessage(error) {
+	const info = loadErrorInfo(error)
+	if (info.online === false) return '請檢查網路連線後再試一次'
+	if (info.status >= 500) return '伺服器錯誤，請稍後再試'
+	return '請稍後再試一次，若持續發生請回報問題'
+}
 
 export function createSync({ error_title, hasPending, push, fetchRemote, applyRemote, onLogout }) {
 	const syncing = ref(false)
@@ -36,7 +44,7 @@ export function createSync({ error_title, hasPending, push, fetchRemote, applyRe
 		} catch (error) {
 			console.error(error)
 			if (error.status === 401) return
-			sync_error.value = error.message
+			sync_error.value = syncErrorMessage(error)
 			if (error.status !== 429 && error.status >= 400 && error.status < 500) return
 			clearTimeout(push_timer)
 			push_timer = setTimeout(pushPending, PUSH_RETRY_DELAY)
@@ -62,7 +70,7 @@ export function createSync({ error_title, hasPending, push, fetchRemote, applyRe
 			await applyRemote(data)
 		} catch (error) {
 			console.error(error)
-			if (error.status !== 401) sync_error.value = error.message
+			if (error.status !== 401) sync_error.value = syncErrorMessage(error)
 		} finally {
 			last_sync_at = Date.now()
 			syncing.value = false

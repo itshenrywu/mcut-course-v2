@@ -14,7 +14,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Info, TriangleAlert, X } from '@lucide/vue'
 
 // 系所分組顯示順序
-const DEPT_GROUPS = ['全校', '四技日間部', '學院', '碩士/碩專/博士/在職專班', '進修部']
+const DEPT_GROUPS = ['全校', '四技日間部', '學院', '碩士 / 碩專 / 博士 / 在職專班', '進修部']
 
 // 開課班級備註: 系所 -> `${grade}${class_group}` -> 說明, 值為陣列表示依 term 取用
 const CLASS_GROUP_NOTES = {
@@ -87,7 +87,7 @@ function selectHistory(value) {
 function deptGroup(dept) {
 	if (dept.includes('進修部')) return '進修部'
 	if (dept.includes('學院')) return '學院'
-	if (dept.includes('碩') || dept.includes('博') || dept.includes('在職專班')) return '碩士/碩專/博士/在職專班'
+	if (dept.includes('碩') || dept.includes('博') || dept.includes('在職專班')) return '碩士 / 碩專 / 博士 / 在職專班'
 	if (isDayBachelorDept(dept)) return '四技日間部'
 	return '全校'
 }
@@ -287,7 +287,7 @@ watch(() => props.courseList, list => {
 						</button>
 					</PopoverTrigger>
 					<PopoverContent side="top" class="p-3 text-sm">
-						與<b class="font-medium">收藏的課程</b>時間重疊的課程，如不隱藏會以 <TriangleAlert class="inline-block size-3.5 align-middle text-red-500" /> 標示，置底僅列表檢視有用
+						與<b class="font-medium">收藏的課程</b>時間重疊的課程會以 <TriangleAlert class="inline-block size-3.5 align-middle text-red-500" /> 標示；「置底」只在列表檢視有效
 					</PopoverContent>
 				</Popover>
 			</template>

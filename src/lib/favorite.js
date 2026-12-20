@@ -239,7 +239,7 @@ export function useFavoriteToggle() {
 	function favoriteLabel(course, conflict = false) {
 		if (!course) return ''
 		const action = isCourseFavorite(course) ? '取消收藏' : '收藏'
-		if (conflict) return `${action} ${course.name}（與已收藏課程衝堂）`
+		if (conflict) return `${action} ${course.name}（與收藏的課程衝堂）`
 		return `${action} ${course.name}`
 	}
 

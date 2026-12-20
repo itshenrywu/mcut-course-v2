@@ -356,9 +356,9 @@ watch([() => course.value?.id, favorite_ids], ([id]) => {
 					>
 						<CalendarClock class="size-5 shrink-0 text-color-6" />
 						<span class="flex-1">
-							<template v-if="has_newest_year">正在查看前幾學期的開課資料，這門課在 {{ newest_year }} 學年也有開設！</template>
-							<template v-else-if="has_other_year">這門課有在其他學年開設過，點此可查看歷年開課紀錄！</template>
-							<template v-else>這門課也有其他系所開設，點此可查看開課資料！</template>
+							<template v-if="has_newest_year">這是較舊學期的課程，查看 {{ newest_year }} 學年開課資料</template>
+							<template v-else-if="has_other_year">這門課在其他學年也有開設，查看歷年開課紀錄</template>
+							<template v-else>其他系所也有開設這門課，查看各系所的開課紀錄</template>
 						</span>
 						<ChevronRight class="size-4 shrink-0 text-color-5" />
 					</DialogTrigger>
@@ -381,8 +381,7 @@ watch([() => course.value?.id, favorite_ids], ([id]) => {
 		<SectionCard v-if="has_course_info" title="課程資訊" :card="false">
 			<DefinitionList>
 				<DefinitionRow v-if="course.hour != null" label="時數">
-					{{ course.hour }} 小時
-					<span class="text-xs text-color-6">(實際上課時間以課表為準)</span>
+					{{ course.hour }} 小時<span class="text-xs text-color-6">（實際上課時間以課表為準）</span>
 				</DefinitionRow>
 				<DefinitionRow v-if="has_limit" label="人數限制">{{ formatLimit(course.min, course.max) }}</DefinitionRow>
 				<DefinitionRow
@@ -406,14 +405,14 @@ watch([() => course.value?.id, favorite_ids], ([id]) => {
 		<InlineLoading v-if="detail_loading" text="課程詳細資料讀取中…" container-class="-mx-4 rounded-none border-y border-dashed py-10 text-center sm:mx-0 sm:rounded-lg sm:border" />
 
 		<p v-else-if="!has_extra" class="-mx-4 rounded-none border-y border-dashed py-10 text-center text-sm text-color-6 sm:mx-0 sm:rounded-lg sm:border">
-			授課老師尚未填寫課程詳細資料
+			授課老師尚未填寫課程大綱與教學進度表
 			<template v-if="other_similar.length && has_other_year">
 				<br>
 				<button
 					type="button"
 					class="text-color-10 underline decoration-dotted underline-offset-2 hover:text-color-9"
 					@click="similar_open = true"
-				>查看歷年開課資料</button>
+				>查看歷年開課紀錄</button>
 			</template>
 		</p>
 

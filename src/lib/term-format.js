@@ -37,5 +37,5 @@ export function formatTermLabel(term_id) {
 export function formatTermShort(term_id) {
 	if (!term_id) return ''
 	const [year, term] = term_id.split('-')
-	return isSummerTerm(term) ? `${year} 暑` : `${term_id}`
+	return isSummerTerm(term) ? `${year} 暑修` : `${term_id}`
 }

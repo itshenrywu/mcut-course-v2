@@ -34,7 +34,7 @@ const term_buttons = computed(() => props.result.term_counts.slice(0, MAX_TERM_B
 			class="bg-color-1"
 			@click="$emit('select-term', term.term_id)"
 		>
-			切換到 {{ formatTermLabel(term.term_id) }}
+			切換至 {{ formatTermLabel(term.term_id) }}
 			<span class="text-color-6">{{ term.count }} 門</span>
 		</Button>
 	</template>

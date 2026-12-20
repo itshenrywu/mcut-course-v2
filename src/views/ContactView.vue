@@ -17,7 +17,7 @@ import InstagramIcon from '@/components/icons/InstagramIcon.vue'
 const CONTACT_LIST = [
 	{ href: 'https://line.me/ti/p/s4zExvVTlG', label: 'LINE', icon: LineIcon },
 	{ href: 'https://www.instagram.com/itshenrywu/', label: 'Instagram', icon: InstagramIcon },
-	{ href: 'https://github.com/itshenrywu/mcut-course-v2/issues', label: 'GitHub Issue (公開)', icon: GithubIcon },
+	{ href: 'https://github.com/itshenrywu/mcut-course-v2/issues', label: 'GitHub Issue（公開）', icon: GithubIcon },
 ]
 
 const route = useRoute()
@@ -51,7 +51,7 @@ async function copyDebugText() {
 	<PageContainer title="建議及問題回報">
 		<SectionCard card-class="p-4">
 			<p class="text-sm leading-relaxed text-color-8">
-				使用上遇到問題、發現資料錯誤，或是有任何功能建議，都歡迎透過以下方式回報。回報問題時，建議附上截圖與操作步驟，可以幫助我們更快找到原因！
+				使用上遇到問題、發現資料錯誤，或是有任何功能建議，都歡迎透過以下方式回報。回報問題時，建議附上截圖與操作步驟，可以幫助我更快找到原因！
 			</p>
 		</SectionCard>
 

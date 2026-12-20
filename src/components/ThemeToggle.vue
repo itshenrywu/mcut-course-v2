@@ -23,8 +23,8 @@ const current = computed(() => theme_meta.value[mode.value])
 		v-if="!overlay_open"
 		variant="outline"
 		size="icon"
-		:title="`主題:${current.label}`"
-		:aria-label="`切換主題,目前為${current.label}`"
+		:title="`主題：${current.label}`"
+		:aria-label="`切換主題，目前為${current.label}`"
 		class="fixed right-3 bottom-3 z-50 size-8 text-color-6 shadow-md print:hidden"
 		@click="cycleTheme"
 	>

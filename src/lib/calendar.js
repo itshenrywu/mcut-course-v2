@@ -20,7 +20,7 @@ const CALENDAR_GROUPS = {
 // 各分類的說明, key 為分類 key, 只顯示在篩選選項裡, 沒列到的就不顯示
 const CALENDAR_NOTES = {
 	club: '課外組社團活動行事曆',
-	pe: '體育室器材借用行事曆'
+	pe: '體育室場地借用行事曆'
 }
 // 依活動名稱關鍵字決定色調, 由上往下比對, 第一個命中的就用
 const EVENT_TONE_RULES = [

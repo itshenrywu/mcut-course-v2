@@ -10,7 +10,7 @@ const open = defineModel('open', { type: Boolean, default: false })
 		<DialogContent class="max-w-xs">
 			<DialogHeader>
 				<DialogTitle>各節次對應上課時間</DialogTitle>
-				<DialogDescription>部分無固定時間課程會開課在 0.5、4.5、8.5 節，實際上課時間請參考課程詳細資料中的備註或教學進度表</DialogDescription>
+				<DialogDescription>部分沒有固定時間的課程會排在 0.5、4.5、8.5 節，實際上課時間請看課程的備註或教學進度表。</DialogDescription>
 			</DialogHeader>
 			<div class="flex max-h-[65dvh] flex-col overflow-y-auto overscroll-contain text-sm">
 				<div

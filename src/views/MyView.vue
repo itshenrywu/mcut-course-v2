@@ -36,7 +36,7 @@ const SIDEBAR_TABS = [
 ]
 
 const IMPORT_SOURCE_LABELS = {
-	favorite: '收藏',
+	favorite: '收藏的課程',
 	school: '學校系統'
 }
 
@@ -150,7 +150,7 @@ function exportWidget() {
 
 function importCourses({ blocks, count, source }) {
 	addMyCourses(blocks)
-	toast.success(`已從${IMPORT_SOURCE_LABELS[source] || IMPORT_SOURCE_LABELS.favorite}匯入 ${count} 門課程`)
+	toast.success(`已從${IMPORT_SOURCE_LABELS[source] || IMPORT_SOURCE_LABELS.favorite}匯入 ${count} 門`)
 }
 
 function submitCourse(data) {
@@ -355,11 +355,11 @@ async function downloadImage() {
 
 				<template #footer>
 					<HelpDialog button-class="-ml-2">
-						<li>與收藏的課程不同，可依實際選課後的課表來製作自己的課表！</li>
-						<li>「匯入」可從收藏的課程帶入，或直接貼上從學校系統複製的課表</li>
-						<li>點課表的空白格可直接新增課程，點課程方塊則可以編輯或刪除</li>
-						<li>「下載圖片」可把課表存成直式圖片，可設成桌布或聊天背景</li>
-						<li v-if="show_widget">「安裝 iOS 小工具」可在桌面或鎖定畫面顯示下一堂課</li>
+						<li>收藏的課程適合在選課前預排，我的課表則可依實際選到的課自由編排。</li>
+						<li>「匯入」可從收藏的課程帶入，或直接貼上從學校系統複製的課表。</li>
+						<li>點課表的空白格可直接新增課程，點課程方塊則可以編輯或刪除。</li>
+						<li>課表可以下載成直式圖片，設成桌布或聊天背景。</li>
+						<li v-if="show_widget">「匯出 › 小工具」可在桌面或鎖定畫面顯示下一堂課。</li>
 					</HelpDialog>
 				</template>
 			</FilterSidebar>

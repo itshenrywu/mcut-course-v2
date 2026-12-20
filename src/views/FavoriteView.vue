@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Star, Trash2, TriangleAlert, X, Info } from '@lucide/vue'
 import { useCourseList, useConflictIds, useArchivedFavorites, useFavoriteCourses, courseDisplayName, formatCourseMeta } from '@/lib/course'
-import { termIdFromCourseId } from '@/lib/term'
+import { termIdFromCourseId, formatTermShort } from '@/lib/term'
 import { useFavorite, useFavoriteTermCount, resyncFavorite } from '@/lib/favorite'
 import { useLocalRef } from '@/lib/storage'
 import { CREDIT_LIMITS } from '@/lib/enroll-time'
@@ -63,7 +63,7 @@ const has_other_term_favorite = computed(() => {
 const current_term_favorite_count = computed(() => favorite_count_map.value.get(selected_term_id.value) || 0)
 
 const empty_title = computed(() => {
-	if (archived_ids.value.length) return '這個學期的收藏課程都已下架'
+	if (archived_ids.value.length) return '這個學期收藏的課程都已下架'
 	return has_other_term_favorite.value ? '這個學期沒有收藏的課程' : '尚未收藏任何課程'
 })
 
@@ -72,7 +72,7 @@ function clearTermFavorite() {
 	const ids = [...favorite_ids.value].filter(id => termIdFromCourseId(id) === term_id)
 	const removed = removeFavorites(ids)
 	if (!removed) return
-	toast.success(`已清除 ${term_id} 收藏的 ${removed} 門課程`)
+	toast.success(`已清除 ${formatTermShort(term_id)} 收藏的 ${removed} 門課程`)
 }
 
 function removeArchivedCourse(course, title) {
@@ -88,7 +88,7 @@ function clearArchivedCourses() {
 </script>
 
 <template>
-	<LoadingOverlay v-if="loading" text="課表讀取中…" />
+	<LoadingOverlay v-if="loading" text="課程資料讀取中…" />
 
 	<div class="mt-4 flex w-full flex-1 flex-col">
 		<h1 class="sr-only">收藏的課程</h1>
@@ -176,7 +176,7 @@ function clearArchivedCourses() {
 							@click="clear_dialog_open = true"
 						>
 							<Trash2 />
-							清除本學期收藏課程
+							清除本學期收藏的課程
 						</Button>
 					</div>
 
@@ -189,7 +189,7 @@ function clearArchivedCourses() {
 				</template>
 
 				<CourseEmpty v-else :title="empty_title" :icon="Star" container-class="h-auto flex-1 px-4 py-20">
-					在課程列表點擊 <Star class="inline-block size-3.5 align-middle" /> 就能收藏有興趣的課程！
+					在課程列表點擊 <Star class="inline-block size-3.5 align-middle" /> 就能收藏有興趣的課程
 					<template #extra>
 						<RouterLink to="/course" :class="[buttonVariants(), 'mt-2']">前往搜尋課程</RouterLink>
 					</template>
@@ -232,7 +232,7 @@ function clearArchivedCourses() {
 
 	<ConfirmDialog
 		v-model:open="clear_dialog_open"
-		:title="`清除 ${selected_term_id} 的 ${current_term_favorite_count} 門收藏課程？`"
+		:title="`清除 ${formatTermShort(selected_term_id)} 收藏的 ${current_term_favorite_count} 門課程？`"
 		confirm-text="清除"
 		confirm-variant="destructive"
 		cancel-text="保留"
@@ -243,7 +243,7 @@ function clearArchivedCourses() {
 
 	<ConfirmDialog
 		v-model:open="archived_dialog_open"
-		:title="`移除 ${archived_ids.length} 門已下架的收藏課程？`"
+		:title="`移除 ${archived_ids.length} 門已下架的課程？`"
 		confirm-text="移除"
 		cancel-text="保留"
 		@confirm="clearArchivedCourses()"
