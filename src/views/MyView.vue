@@ -467,6 +467,7 @@ async function downloadImage() {
 			title="清除我的課表中的全部課程？"
 			confirm-text="清除"
 			confirm-variant="destructive"
+			cancel-text="保留"
 			@confirm="clearAll"
 		/>
 

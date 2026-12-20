@@ -118,8 +118,8 @@ watch(conflict_open, open => {
 		<DialogContent
 			class="max-w-md"
 			:show-close-button="false"
-			@escape-key-down="event => event.preventDefault()"
-			@interact-outside="event => event.preventDefault()"
+			@escape-key-down.prevent
+			@interact-outside.prevent
 		>
 			<DialogHeader>
 				<DialogTitle>收藏的課程不一致</DialogTitle>
@@ -159,7 +159,7 @@ watch(conflict_open, open => {
 			</div>
 
 			<DialogFooter>
-				<Button class="w-full" :disabled="courses_loading" @click="onConfirm()">
+				<Button :disabled="courses_loading" @click="onConfirm()">
 					{{ selected_count > 0 ? `保留勾選的 ${selected_count} 門課程` : '不保留任何課程' }}
 				</Button>
 			</DialogFooter>

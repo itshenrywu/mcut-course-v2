@@ -268,7 +268,7 @@ refresh()
 				<InlineLoading v-else container-class="py-8" />
 				<p v-if="copy_state === 'failed'" class="text-xs text-destructive">無法自動複製，文字已經選取，請手動複製。</p>
 				<DialogFooter>
-					<Button class="flex-1" :disabled="!diagnostics_text" @click="copyDiagnostics()">
+					<Button :disabled="!diagnostics_text" @click="copyDiagnostics()">
 						<Check v-if="copy_state === 'copied'" />
 						<Copy v-else />
 						{{ copy_state === 'copied' ? '已複製' : '複製' }}

@@ -56,11 +56,11 @@ function onAlt() {
 				<DialogDescription v-if="props.description">{{ props.description }}</DialogDescription>
 			</DialogHeader>
 			<DialogFooter>
-				<Button v-if="props.altText" :variant="props.altVariant" class="flex-1" @click="onAlt()">{{ props.altText }}</Button>
+				<Button v-if="props.altText" :variant="props.altVariant" @click="onAlt()">{{ props.altText }}</Button>
 				<DialogClose v-else as-child>
-					<Button variant="secondary" class="flex-1">{{ props.cancelText }}</Button>
+					<Button variant="secondary">{{ props.cancelText }}</Button>
 				</DialogClose>
-				<Button :variant="props.confirmVariant" class="flex-1" @click="onConfirm()">{{ props.confirmText }}</Button>
+				<Button :variant="props.confirmVariant" @click="onConfirm()">{{ props.confirmText }}</Button>
 			</DialogFooter>
 		</DialogContent>
 	</Dialog>

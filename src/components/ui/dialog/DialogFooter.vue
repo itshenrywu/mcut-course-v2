@@ -7,7 +7,7 @@ const props = defineProps({
 </script>
 
 <template>
-	<div data-slot="dialog-footer" :class="cn('mt-2 flex flex-row justify-end gap-4', props.class)">
+	<div data-slot="dialog-footer" :class="cn('mt-2 flex flex-row gap-4 *:flex-1', props.class)">
 		<slot />
 	</div>
 </template>

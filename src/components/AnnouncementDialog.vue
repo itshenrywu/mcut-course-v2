@@ -20,8 +20,6 @@ function onEscape(event) {
 			overlay-class="bg-black/80"
 			:show-close-button="false"
 			@escape-key-down="onEscape"
-			@pointer-down-outside.prevent
-			@focus-outside.prevent
 			@interact-outside.prevent
 		>
 			<DialogHeader>

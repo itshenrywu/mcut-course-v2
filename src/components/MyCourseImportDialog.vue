@@ -374,12 +374,7 @@ watch(import_source, () => resetSelection())
 			</div>
 
 			<DialogFooter>
-				<Button
-					type="button"
-					class="flex-1"
-					:disabled="!selected_ids.size"
-					@click="submit()"
-				>
+				<Button type="button" :disabled="!selected_ids.size" @click="submit()">
 					匯入{{ selected_ids.size ? ` ${selected_ids.size} 門` : '' }}
 				</Button>
 			</DialogFooter>

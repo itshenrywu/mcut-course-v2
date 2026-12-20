@@ -154,8 +154,8 @@ function remove() {
 				</FilterField>
 
 				<DialogFooter>
-					<Button v-if="is_edit" type="button" variant="destructive-ghost" class="flex-1" @click="remove()">刪除</Button>
-					<Button type="submit" class="flex-1">儲存</Button>
+					<Button v-if="is_edit" type="button" variant="destructive-ghost" @click="remove()">刪除</Button>
+					<Button type="submit">儲存</Button>
 				</DialogFooter>
 			</form>
 		</DialogContent>

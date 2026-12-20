@@ -10,7 +10,7 @@ import { useDevice } from '@/composables/useDevice'
 
 const VIEWPORT_PADDING = 36
 
-const BASE_CLASS = 'bg-color-1 text-color-10 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 z-50 flex flex-col overflow-hidden rounded-md border shadow-md'
+const BASE_CLASS = 'bg-color-1 text-color-9 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 z-50 flex flex-col overflow-hidden rounded-md border shadow-md'
 const POPPER_CLASS = 'relative max-h-(--reka-combobox-content-available-height) min-w-[var(--reka-combobox-trigger-width)] max-w-(--reka-combobox-content-available-width)'
 
 const props = defineProps({

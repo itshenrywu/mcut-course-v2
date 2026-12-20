@@ -4,7 +4,7 @@ import { Copy } from '@lucide/vue'
 import { toast } from '@/components/ui/sonner'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import ColorPicker from '@/components/ColorPicker.vue'
 import HintList from '@/components/HintList.vue'
 import TextLink from '@/components/TextLink.vue'
@@ -63,11 +63,10 @@ async function copyCode() {
 		<DialogContent class="max-w-md">
 			<DialogHeader>
 				<DialogTitle>安裝 iOS 小工具</DialogTitle>
+				<DialogDescription>在桌面或鎖定畫面就能看到下一堂課</DialogDescription>
 			</DialogHeader>
 
 			<div class="-mx-2 flex max-h-[70dvh] flex-col gap-3 overflow-y-auto overscroll-contain px-2 text-sm">
-				<p class="text-xs text-color-6">在桌面或鎖定畫面就能看到下一堂課</p>
-
 				<HintList ordered class="space-y-4">
 					<li>
 						安裝

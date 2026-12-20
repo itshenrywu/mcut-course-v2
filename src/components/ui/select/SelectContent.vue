@@ -8,7 +8,7 @@ import { DROPDOWN_OVERLAY_CLASS, DROPDOWN_PANEL_CLASS, useDropdownScrollToSelect
 
 const VIEWPORT_PADDING = 36
 
-const BASE_CLASS = 'bg-color-1 text-color-10 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 z-50 rounded-md border shadow-md'
+const BASE_CLASS = 'bg-color-1 text-color-9 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 z-50 rounded-md border shadow-md'
 const POPPER_CLASS = 'relative max-h-(--reka-select-content-available-height) min-w-[8rem] max-w-(--reka-select-content-available-width) origin-(--reka-select-content-transform-origin) overflow-x-hidden overflow-y-auto'
 const POPPER_OFFSET_CLASS = 'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1'
 

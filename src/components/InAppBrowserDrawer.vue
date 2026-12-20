@@ -31,9 +31,9 @@ async function copyLink() {
 <template>
 	<Drawer :open="hint_open" @update:open="onOpenChange">
 		<DrawerContent :show-close-button="false">
-			<DialogHeader class="pr-2 text-left">
+			<DialogHeader class="pr-2">
 				<DialogTitle class="flex items-center gap-2">
-					<TriangleAlert class="size-5 shrink-0 text-amber-500" />
+					<TriangleAlert class="size-4 shrink-0 text-amber-600" />
 					建議用外部瀏覽器開啟
 				</DialogTitle>
 				<DialogDescription>
@@ -45,11 +45,11 @@ async function copyLink() {
 			</p>
 			<Checkbox v-model="dont_remind" class="text-color-6">不再提醒</Checkbox>
 			<DialogFooter>
-				<Button variant="secondary" class="flex-1" @click="copyLink()">
+				<Button variant="secondary" @click="copyLink()">
 					<Link />
 					複製連結
 				</Button>
-				<Button class="flex-1" @click="onOpenChange(false)">我知道了</Button>
+				<Button @click="onOpenChange(false)">我知道了</Button>
 			</DialogFooter>
 		</DrawerContent>
 	</Drawer>

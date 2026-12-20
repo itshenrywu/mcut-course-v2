@@ -23,8 +23,6 @@ function onAgree() {
 			class="max-w-2xl"
 			:show-close-button="false"
 			@escape-key-down.prevent
-			@pointer-down-outside.prevent
-			@focus-outside.prevent
 			@interact-outside.prevent
 		>
 			<DialogHeader>
@@ -38,7 +36,7 @@ function onAgree() {
 				</p>
 				<SourceDisclaimer />
 			</div>
-			<DialogFooter class="justify-center">
+			<DialogFooter>
 				<Button @click="onAgree()">我同意，繼續使用</Button>
 			</DialogFooter>
 		</DialogContent>

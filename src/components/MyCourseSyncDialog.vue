@@ -89,8 +89,8 @@ onUnmounted(() => {
 		<DialogContent
 			class="max-w-md"
 			:show-close-button="false"
-			@escape-key-down="event => event.preventDefault()"
-			@interact-outside="event => event.preventDefault()"
+			@escape-key-down.prevent
+			@interact-outside.prevent
 		>
 			<DialogHeader>
 				<DialogTitle>我的課表不一致</DialogTitle>
@@ -132,7 +132,7 @@ onUnmounted(() => {
 			</div>
 
 			<DialogFooter>
-				<Button class="w-full" @click="onConfirm()">
+				<Button @click="onConfirm()">
 					{{ is_remote ? '保留帳號中的課表' : '保留這台裝置的課表' }}
 				</Button>
 			</DialogFooter>
