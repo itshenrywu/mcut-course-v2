@@ -24,10 +24,14 @@ const props = defineProps({
 	confirmRemove: {
 		type: Boolean,
 		default: false
+	},
+	syncTerm: {
+		type: Boolean,
+		default: false
 	}
 })
 
-const emit = defineEmits(['confirm-remove', 'add'])
+const emit = defineEmits(['confirm-remove'])
 
 const { isCourseFavorite, favoriteLabel, toggleCourseFavorite } = useFavoriteToggle()
 
@@ -37,9 +41,7 @@ const label = computed(() => favoriteLabel(props.course, props.conflict))
 
 function onClick() {
 	if (props.confirmRemove && is_favorite.value) return emit('confirm-remove', props.course)
-	const added = !is_favorite.value
-	toggleCourseFavorite(props.course)
-	if (added) emit('add', props.course)
+	toggleCourseFavorite(props.course, props.syncTerm)
 }
 </script>
 

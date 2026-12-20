@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ChevronDown, ChevronsDownUp, ChevronsUpDown, Copy, FileDown, Mail, Phone, SearchX, Star } from '@lucide/vue'
 import { findRule, findDept, hasRuleSelection, ruleRoutePath, ruleDisplayName, splitRuleName, sortRuleCourses, useRuleList, useRuleDetail, useEnrollCourses, CROSS_DEPT_BADGE_CLASS, DEFAULT_ID } from '@/lib/rule'
 import { conflictingCourses, favoriteCourseId } from '@/lib/course'
-import { formatTermLabel, useSelectedTerm } from '@/lib/term'
+import { formatTermLabel } from '@/lib/term'
 import { useEnrollTime } from '@/lib/enroll-time'
 import { useFavorite } from '@/lib/favorite'
 import { useRuleFavorite, resyncRuleFavorite, countRuleFavorites, RULE_FAVORITE_MAX } from '@/lib/rule-favorite'
@@ -91,8 +91,6 @@ const { isFavorite } = useFavorite()
 const { isRuleFavorite, toggleRuleFavorite } = useRuleFavorite()
 
 resyncRuleFavorite()
-
-const { selected_term_id } = useSelectedTerm()
 
 const enroll_favorite_courses = computed(() => {
 	const list = []
@@ -218,10 +216,6 @@ function toggleAllSubs() {
 	}
 	open_subs.value = categories.value.map(() => [])
 	open_guide_subs.value = guide_categories.value.map(() => [])
-}
-
-function syncEnrollTerm() {
-	if (selected_enroll_term_id.value) selected_term_id.value = selected_enroll_term_id.value
 }
 
 function openCount({ course, courses }) {
@@ -446,7 +440,7 @@ watch(() => route.path, () => {
 				target_blank
 				favorite
 				:conflict="count_dialog_conflict_ids.has(course.id)"
-				@add="syncEnrollTerm()"
+				sync-term
 				@click="count_dialog_open = false"
 			/>
 		</CourseListDialog>

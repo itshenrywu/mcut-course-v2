@@ -4,7 +4,8 @@ import { getCourseMap } from '@/api/course'
 import { useAuth } from '@/lib/auth'
 import { createSync } from '@/lib/sync'
 import { favoriteCourseId } from '@/lib/course-format'
-import { termIdFromCourseId } from '@/lib/term-format'
+import { termIdFromCourseId, formatTermLabel } from '@/lib/term-format'
+import { useSelectedTerm } from '@/lib/term'
 import { readJsonItem, writeJsonItem } from '@/lib/storage'
 import { toast } from '@/components/ui/sonner'
 
@@ -231,6 +232,7 @@ export function useFavoriteTermCount() {
 
 export function useFavoriteToggle() {
 	const { isFavorite, toggleFavorite } = useFavorite()
+	const { selected_term_id } = useSelectedTerm()
 
 	function isCourseFavorite(course) {
 		return !!course && isFavorite(favoriteCourseId(course))
@@ -243,10 +245,16 @@ export function useFavoriteToggle() {
 		return `${action} ${course.name}`
 	}
 
-	function toggleCourseFavorite(course) {
+	function toggleCourseFavorite(course, sync_term = false) {
 		if (!course) return
 		const added = !isCourseFavorite(course)
 		toggleFavorite(favoriteCourseId(course))
+		const term_id = termIdFromCourseId(course.id)
+		if (added && sync_term && term_id !== selected_term_id.value) {
+			selected_term_id.value = term_id
+			toast.success(`已收藏並切換至 ${formatTermLabel(term_id)}`, { description: course.name })
+			return
+		}
 		toast.success(added ? '課程已收藏' : '課程已取消收藏', {
 			description: course.name
 		})

@@ -27,10 +27,12 @@ const props = defineProps({
 	conflict: {
 		type: Boolean,
 		default: false
+	},
+	syncTerm: {
+		type: Boolean,
+		default: false
 	}
 })
-
-defineEmits(['add'])
 
 const shown = computed(() => new Set(props.fields))
 </script>
@@ -76,7 +78,7 @@ const shown = computed(() => new Set(props.fields))
 			class="absolute top-0 right-0 flex p-3"
 			:course="course"
 			:conflict="conflict"
-			@add="$emit('add', course)"
+			:sync-term="syncTerm"
 		/>
 	</div>
 </template>
