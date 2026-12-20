@@ -26,9 +26,9 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'bump')
+    if: github.event_name == 'workflow_dispatch' || contains(join(github.event.commits.*.message, ' '), '[bump]')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
       pages: write
@@ -87,6 +87,8 @@ jobs:
       id: deployment
       continue-on-error: true
       uses: actions/deploy-pages@v5
+      with:
+        timeout: 120000
     - name: Wait Before Retry
       if: steps.deployment.outcome == 'failure'
       run: sleep 15
@@ -94,3 +96,5 @@ jobs:
       id: deployment_retry
       if: steps.deployment.outcome == 'failure'
       uses: actions/deploy-pages@v5
+      with:
+        timeout: 120000
