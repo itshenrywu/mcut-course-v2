@@ -42,7 +42,7 @@ const filtered_list = computed(() => course_list.value.filter(item =>
 	(selected_college.value === 'any' || item.college === selected_college.value) &&
 	(selected_level.value === 'any' || item.level === selected_level.value)))
 
-const exam_time_list = computed(() => [...new Set(course_list.value.map(item => [item.date, item.time].filter(Boolean).join(' ')))].filter(Boolean))
+const exam_time_list = computed(() => [...new Set(course_list.value.map(item => [item.date_text, item.time].filter(Boolean).join(' ')))].filter(Boolean))
 
 const show_empty_hint = useEmptyState(filtered_list, { loading, loaded, load_error })
 

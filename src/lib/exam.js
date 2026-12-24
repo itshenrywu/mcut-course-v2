@@ -1,6 +1,7 @@
 import { computed } from 'vue'
 import { createInfoStore } from '@/lib/info-store'
 import { parseRowFields } from '@/lib/utils'
+import { FULL_WEEKDAY_LABELS } from '@/lib/course-format'
 
 // 考場每列的欄位順序
 const EXAM_FIELDS = ['class_name', 'course', 'teacher', 'date', 'time', 'place']
@@ -21,11 +22,17 @@ const CLASS_NAME_REGEX = new RegExp(`^(.*?)(${LEVEL_LIST.join('|')})\\s*(.*)$`)
 const { data: exam_list, loading, loaded, load_error, load: loadExamList, pre_item, has_item, has_update, markSeen: markExamSeen } = createInfoStore('english-exam', {
 	label: '英文段考考場',
 	pre_key: 'mcv2-exam-id',
-	parse: data => Array.isArray(data?.data) ? data.data.map(parseExamItem) : [],
+	parse: data => Array.isArray(data?.data) ? data.data.map(row => parseExamItem(row, data)) : [],
 	empty: () => []
 })
 
-const exam_date = computed(() => String(pre_item.value?.date || ''))
+const exam_date = computed(() => formatExamDate(pre_item.value?.date, pre_item.value?.weekday))
+
+// 後端無法確認星期時 weekday 為 null, 只顯示日期
+function formatExamDate(date, weekday) {
+	const label = FULL_WEEKDAY_LABELS[weekday]
+	return date && label ? `${date} (${label})` : String(date || '')
+}
 
 function splitClassName(class_name) {
 	const match = (class_name || '').match(CLASS_NAME_REGEX)
@@ -34,9 +41,11 @@ function splitClassName(class_name) {
 	return { college, level, section, class_label: [level, section].filter(Boolean).join(' ') }
 }
 
-function parseExamItem(row) {
+// API 的 weekday 只對應 info.date, 其他日期不加星期
+function parseExamItem(row, info) {
 	const item = parseRowFields(row, EXAM_FIELDS)
-	return { ...item, ...splitClassName(item.class_name) }
+	const date_text = formatExamDate(item.date, item.date === info.date ? info.weekday : null)
+	return { ...item, date_text, ...splitClassName(item.class_name) }
 }
 
 export function examGrades(list) {
