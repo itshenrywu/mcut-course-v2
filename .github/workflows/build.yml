@@ -16,6 +16,11 @@ on:
         required: false
         default: ''
         type: string
+      info_mtime:
+        description: 'Info Data Modified Time'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -53,6 +58,7 @@ jobs:
       env:
         RULE_MTIME: ${{ inputs.rule_mtime }}
         COURSE_MTIME: ${{ inputs.course_mtime }}
+        INFO_MTIME: ${{ inputs.info_mtime }}
       run: |
         node -e '
           const fs = require("fs")
@@ -67,10 +73,11 @@ jobs:
             }
           }
           const main = async () => {
-            const online = (process.env.RULE_MTIME && process.env.COURSE_MTIME) ? {} : await fetchOnline()
+            const online = (process.env.RULE_MTIME && process.env.COURSE_MTIME && process.env.INFO_MTIME) ? {} : await fetchOnline()
             const mtime = {
               rule_mtime: process.env.RULE_MTIME || online.rule_mtime || null,
-              course_mtime: process.env.COURSE_MTIME || online.course_mtime || null
+              course_mtime: process.env.COURSE_MTIME || online.course_mtime || null,
+              info_mtime: process.env.INFO_MTIME || online.info_mtime || null
             }
             fs.writeFileSync("public/mtime.json", JSON.stringify(mtime))
             console.log(mtime)
