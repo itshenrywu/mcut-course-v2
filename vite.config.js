@@ -9,6 +9,10 @@ import { PAGE_META, DEFAULT_META, SITEMAP_EXCLUDE_PATHS, coursePageMeta, rulePag
 import { formatCourseTime, courseRoutePath, courseSummaryParts, courseGradeClass, formatDeptClass } from './src/lib/course-format.js'
 import { yearFromCourseId, termIdFromCourseId, shortTermIdFromCourseId, formatTermLabel, formatTermShort } from './src/lib/term-format.js'
 import { deptIds, deptGroups, ruleGroups, ruleIds, findRule, findSelfRule, ruleDescriptionText, ruleRoutePath, ruleDocPath, ruleDisplayName, DEFAULT_ID } from './src/lib/rule-format.js'
+import { parseEnrollTimeItem } from './src/lib/enroll-time-format.js'
+import { parseExamItem, examGrades, examTimes } from './src/lib/exam-format.js'
+import { parseEvents, filterByCategory, formatDateRange, monthOffset, todayKey } from './src/lib/calendar-format.js'
+import { cellText, spaceText, formatDateTime } from './src/lib/utils.js'
 import { ogImageUrl } from './src/config/index.js'
 
 // .env 只會進 import.meta.env, 這裡補上 build 期用的 process.env (loadEnv 內部就讓實際的環境變數蓋過 .env)
@@ -127,6 +131,12 @@ function renderLinkList(link_list) {
 	return `<ul>${link_list.map(([text, path]) => `<li><a href="${escapeHtml(path)}">${escapeHtml(text)}</a></li>`).join('')}</ul>`
 }
 
+function renderTable(headers, rows) {
+	const head = headers.map(text => `<th>${escapeHtml(text)}</th>`).join('')
+	const body = rows.map(row => `<tr>${row.map(text => `<td>${escapeHtml(text)}</td>`).join('')}</tr>`).join('')
+	return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`
+}
+
 function injectBreadcrumb(html, crumbs) {
 	if (!SITE_URL) return html
 	const item_list = crumbs.map(([name, path], index) => ({ '@type': 'ListItem', position: index + 1, name, item: SITE_URL + path }))
@@ -191,23 +201,23 @@ function courseCrumbs(course, route_path) {
 	].filter(Boolean)
 }
 
-async function fetchJson(path, retries = 2) {
+async function fetchApi(path, type = 'json', retries = 2) {
 	const url = `${BUILD_API_BASE_URL}${path}`
 	const started_at = Date.now()
 	try {
 		const response = await fetch(url)
 		console.log(`[page-meta] GET ${url} → ${response.status} (${Date.now() - started_at}ms)`)
 		if (!response.ok) throw new Error(`HTTP ${response.status}`)
-		return response.json()
+		return await response[type]()
 	} catch (error) {
 		console.log(`[page-meta] GET ${url} → ${error.message} (${Date.now() - started_at}ms)`)
-		if (retries > 0) return fetchJson(path, retries - 1)
+		if (retries > 0) return fetchApi(path, type, retries - 1)
 		throw new Error(`[page-meta] ${url} 失敗 (${error.message}), 中止 build`)
 	}
 }
 
 function fetchCourseList(term_id = '') {
-	return fetchJson(`/course/list/${term_id}`)
+	return fetchApi(`/course/list/${term_id}`)
 }
 
 async function generateCoursePages(base_html, out_dir) {
@@ -281,11 +291,11 @@ function renderRuleYearContent(rule_map, dept_map, year) {
 }
 
 function fetchRuleList() {
-	return fetchJson('/rule/list')
+	return fetchApi('/rule/list')
 }
 
 function fetchRuleDescription() {
-	return fetchJson('/rule/description')
+	return fetchApi('/rule/description')
 }
 
 async function generateRulePages(base_html, out_dir) {
@@ -340,6 +350,68 @@ async function generateRulePages(base_html, out_dir) {
 	return path_list
 }
 
+function renderEnrollTimeContent(data) {
+	const rows = (data.data || []).map(parseEnrollTimeItem).map(item => {
+		const empty_text = item.announced ? cellText('') : '尚未公布'
+		return [
+			item.name,
+			cellText(formatTermLabel(item.term_id)),
+			item.first_enroll || empty_text,
+			item.add_drop || empty_text,
+			cellText(item.credit_min),
+			cellText(item.credit_max)
+		]
+	})
+	return rows.length ? renderTable(['學制 / 年級', '選課學期', '網路初選', '網路加退選', '學分下限', '學分上限'], rows) : ''
+}
+
+function renderExamContent(data) {
+	const exam_list = (data.data || []).map(row => parseExamItem(row, data))
+	return examGrades(exam_list).map(({ course, label }) => {
+		const course_list = exam_list.filter(item => item.course === course)
+		return [
+			`<h2>${escapeHtml(label)} ${escapeHtml(course)}</h2>`,
+			`<p>考試時間：${escapeHtml(examTimes(course_list).join('、') || '尚未公布')}</p>`,
+			renderTable(['班級', '授課老師', '地點'], course_list.map(item => [spaceText(item.class_name), cellText(item.teacher), cellText(item.place)]))
+		].join('')
+	}).join('')
+}
+
+// 只放學校行事曆, 社團活動與體育室場地借用多是每週重複的場次
+function renderCalendarContent(month_data_list) {
+	const events = filterByCategory(parseEvents(month_data_list.flatMap(item => item.data || [])), 'school')
+		.sort((a, b) => a.start_key.localeCompare(b.start_key))
+	return [...groupBy(events, event => event.start_key.slice(0, 7))].map(([month_key, event_list]) => {
+		const [year, month] = month_key.split('-').map(Number)
+		const rows = event_list.map(event => `<li>${escapeHtml(`${formatDateRange(event)} ${event.summary}${event.group_text ? `（${event.group_text}）` : ''}`)}</li>`).join('')
+		return `<h2>${year} 年 ${month} 月</h2><ul>${rows}</ul>`
+	}).join('')
+}
+
+async function fetchInfoContent() {
+	const [year, month] = todayKey().split('-').map(Number)
+	// API 只把跨月活動放在開始的月份, 從上個月抓起才不會漏掉還在進行的
+	const month_list = Array.from({ length: 12 }, (_, index) => monthOffset(year, month, index - 1))
+	const [enroll_time, exam, guide_html, ...month_data_list] = await Promise.all([
+		fetchApi('/info/enroll-time'),
+		fetchApi('/info/english-exam'),
+		fetchApi('/info/guide', 'text'),
+		...month_list.map(([target_year, target_month]) => fetchApi(`/info/calendar/${target_year}/${target_month}`))
+	])
+	// 內容停在 build 當下, 標出日期讓讀到舊內容的爬蟲能判斷新舊; 選課指南的內文自帶更新日期
+	const date_html = `<p>資料日期：${formatDateTime(BUILD_TIME, 'YYYY/MM/DD')}</p>`
+	const withDate = html => html ? date_html + html : ''
+	const content_map = {
+		'/enroll-time': withDate(renderEnrollTimeContent(enroll_time)),
+		'/english-exam': withDate(renderExamContent(exam)),
+		'/calendar': withDate(renderCalendarContent(month_data_list)),
+		'/enroll-guide': guide_html
+	}
+	const empty_list = Object.keys(content_map).filter(path => !content_map[path])
+	if (empty_list.length) console.warn(`[page-meta] ${empty_list.length} 個資訊頁沒有資料, 只輸出標題與說明:\n\t${empty_list.join('\n\t')}`)
+	return content_map
+}
+
 function latestYears(page_list) {
 	return [...new Set(page_list.map(page => page.year))].sort((a, b) => a - b).slice(-3)
 }
@@ -377,13 +449,14 @@ function renderHomeContent(rule_year_list) {
 	].join('')
 }
 
-function renderPageContent(path, meta, rule_year_list) {
+function renderPageContent(path, meta, rule_year_list, content = '') {
 	const own_links = path === '/rule' ? ruleYearLinks(rule_year_list) : []
 	const other_links = pageLinks().filter(([, link_path]) => link_path !== path)
 	return [
 		'<main>',
 		`<h1>${escapeHtml(meta.title.split(' | ')[0])}</h1>`,
 		`<p>${escapeHtml(meta.description)}</p>`,
+		content,
 		own_links.length ? renderLinkList(own_links) : '',
 		renderLinkList([[DEFAULT_META.title, '/'], ...other_links]),
 		'</main>'
@@ -486,8 +559,9 @@ function pageMetaPlugin() {
 			generateRedirectPages(base_html, out_dir)
 			const course_page_list = await generateCoursePages(base_html, out_dir)
 			const rule_page_list = await generateRulePages(base_html, out_dir)
+			const info_content_map = await fetchInfoContent()
 			for (const [path, meta] of Object.entries(PAGE_META)) {
-				const html = SITEMAP_EXCLUDE_PATHS.includes(path) ? injectMeta(base_html, meta, path) : injectAppContent(injectCanonical(injectBreadcrumb(injectMeta(base_html, meta, path), [[DEFAULT_META.title, '/'], [meta.title.split(' | ')[0], path]]), path), renderPageContent(path, meta, latestYears(rule_page_list)))
+				const html = SITEMAP_EXCLUDE_PATHS.includes(path) ? injectMeta(base_html, meta, path) : injectAppContent(injectCanonical(injectBreadcrumb(injectMeta(base_html, meta, path), [[DEFAULT_META.title, '/'], [meta.title.split(' | ')[0], path]]), path), renderPageContent(path, meta, latestYears(rule_page_list), info_content_map[path]))
 				writePage(out_dir, path, html)
 			}
 			writeFileSync(resolve(out_dir, 'index.html'), injectAppContent(injectCanonical(injectMeta(base_html, DEFAULT_META, '/'), '/'), renderHomeContent(latestYears(rule_page_list))))
