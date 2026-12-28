@@ -4,7 +4,8 @@ import { RouterLink, useRoute } from 'vue-router'
 import { UsersRound, BookCheck, Clock, CalendarClock, Info, ChevronRight } from '@lucide/vue'
 import TeacherIcon from '@/components/icons/TeacherIcon.vue'
 import { getCourseDetail, getSimilarCourses, getCachedSimilarCourses } from '@/api/course'
-import { formatCourseTime, formatCourseTimes, formatSectionRange, courseIdFromRoute, getCourseBasic, getCourseMap, formatLimit, formatDeptClass, courseGradeClass, teacherName, hasRemark, isNoFixedTime, isBlockCourse, isAltCourse, conflictingCourses, FULL_WEEKDAY_LABELS } from '@/lib/course'
+import { formatCourseTime, formatCourseTimes, formatSectionRange, courseIdFromRoute, getCourseBasic, getCourseMap, formatLimit, formatDeptClass, courseGradeClass, teacherName, hasRemark, isNoFixedTime, isBlockCourse, isAltCourse, conflictingCourses } from '@/lib/course'
+import { parseSchedule } from '@/lib/schedule-format'
 import { termIdFromCourseId, formatTermLabel, getStoredTermList } from '@/lib/term'
 import { useLatestRequest } from '@/lib/loader'
 import { loadErrorInfo } from '@/lib/report'
@@ -222,16 +223,11 @@ watch(course, c => {
 	sendPageView(route.fullPath)
 })
 
-function scheduleDate(row) {
-	// 107 學年以前的舊版進度表日期格式不一 (1.24, 9/22...) 且沒有節次, 原樣顯示
-	if (!/^\d{4}\/\d{1,2}\/\d{1,2}$/.test(row[0])) return row[0]
-	const [year, month, date] = row[0].split('/').map(Number)
-	const day = new Date(year, month - 1, date)
-	const sections = row[1] ? ` ${row[1]}~${row[2]}` : ''
-	return `${month}/${date} (${FULL_WEEKDAY_LABELS[day.getDay()]})${sections}`
-}
+const schedule_rows = computed(() => parseSchedule(schedule.value))
 
-const schedule_rows = computed(() => schedule.value.map(row => ({ row, date_text: scheduleDate(row) })))
+const show_schedule_teacher = computed(() =>
+	schedule_rows.value.some(row => row.teachers.some(teacher => teacher !== course.value?.teacher))
+)
 
 const detail_rows = computed(() => detail.value.map(([label, content]) => ({
 	label,
@@ -296,10 +292,10 @@ watch([() => course.value?.id, favorite_ids], ([id]) => {
 						:to="{ name: 'course', query: teacher_query }"
 						aria-label="搜尋這位老師的課程"
 					>
-						<span>{{ course.teacher }} 老師</span>
+						<span>{{ course.teacher }}</span>
 						<ChevronRight class="size-4 shrink-0 text-color-5" />
 					</RouterLink>
-					<span v-else>{{ course.teacher }} 老師</span>
+					<span v-else>{{ course.teacher }}</span>
 				</div>
 				<div class="flex items-center gap-2">
 					<BookCheck class="size-4 shrink-0 text-color-5" />
@@ -426,19 +422,30 @@ watch([() => course.value?.id, favorite_ids], ([id]) => {
 			<div class="-mx-4 rounded-none border-y bg-color-1 sm:mx-0 sm:rounded-lg sm:border">
 				<table class="w-full text-sm">
 					<tbody class="divide-y">
-						<tr v-for="({ row, date_text }, index) in schedule_rows" :key="index" class="align-top">
-							<td class="w-28 px-4 py-3 align-top text-sm font-medium whitespace-nowrap text-color-6 sm:w-36">
-								<div>{{ date_text }}</div>
-								<div v-if="(row[4] || '').trim()" class="mt-0.5">{{ row[4] }} 老師</div>
-							</td>
-							<td class="px-4 py-3 align-top">
-								<div v-if="(row[5] || '').trim()" class="font-medium whitespace-pre-line">{{ row[5] }}</div>
-								<div v-if="(row[7] || '').trim()" class="mt-1 whitespace-pre-line text-color-6">{{ row[7] }}</div>
-								<div v-if="(row[6] || '').trim()" class="mt-1 flex flex-wrap items-baseline gap-1.5 text-xs whitespace-pre-line text-color-6">
-									<Badge variant="secondary">作業</Badge>{{ row[6] }}
+						<tr v-for="(row, index) in schedule_rows" :key="index" class="align-top">
+							<td class="w-25 px-4 py-3 text-color-6 sm:w-40">
+								<div class="flex flex-col font-num font-medium whitespace-nowrap tabular-nums sm:flex-row sm:gap-1">
+									<span>{{ row.date_text }}</span>
+									<span v-if="row.sections.length">{{ row.sections.join('、') }}</span>
 								</div>
-								<div v-if="(row[8] || '').trim()" class="mt-1 flex flex-wrap items-baseline gap-1.5 text-xs whitespace-pre-line text-color-6">
-									<Badge variant="secondary">備註</Badge>{{ row[8] }}
+								<div v-if="show_schedule_teacher && row.teachers.length" class="mt-1 flex items-start gap-1 text-xs">
+									<TeacherIcon class="size-3.5 h-[1lh] shrink-0 text-color-5" />
+									<span class="break-keep">{{ row.teachers.join('、') }}</span>
+								</div>
+							</td>
+							<td class="py-3 pr-4 wrap-anywhere">
+								<div class="flex flex-col gap-1">
+									<div v-if="row.progress" class="font-medium whitespace-pre-line">{{ row.progress }}</div>
+									<div v-if="row.content" class="whitespace-pre-line text-color-6">{{ row.content }}</div>
+									<div v-if="row.homework" class="flex items-baseline gap-1.5 text-xs text-color-6">
+										<Badge variant="secondary">作業</Badge>
+										<span class="min-w-0 flex-1 whitespace-pre-line">{{ row.homework }}</span>
+									</div>
+									<div v-if="row.remark" class="flex items-baseline gap-1.5 text-xs text-color-6">
+										<Badge variant="secondary">備註</Badge>
+										<span class="min-w-0 flex-1 whitespace-pre-line">{{ row.remark }}</span>
+									</div>
+									<span v-if="!row.progress && !row.content && !row.homework && !row.remark" class="text-color-4">—</span>
 								</div>
 							</td>
 						</tr>
