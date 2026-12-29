@@ -416,7 +416,7 @@ watch([() => course.value?.id, favorite_ids], ([id]) => {
 						<span v-if="teacher.dept" class="text-xs text-color-6">{{ teacher.dept }}</span>
 					</div>
 					<div class="flex flex-col gap-0.5">
-						<span class="text-xs text-color-6">Office time</span>
+						<span class="text-xs text-color-6">Office Hours</span>
 						<span v-if="teacher.office_time" class="whitespace-pre-line wrap-anywhere">{{ teacher.office_time }}</span>
 						<span v-else class="text-color-6">未填寫</span>
 					</div>

@@ -14,7 +14,7 @@ function isPlaceholder(text) {
 	return ['', '無', 'na', 'none', 'no', 'x', '0'].includes(placeholderKey(text))
 }
 
-// TBA 類只在 Office time 當成沒填, 教學進度表寫 TBA 可能是內容真的待定
+// TBA 類只在 Office Hours 當成沒填, 教學進度表寫 TBA 可能是內容真的待定
 export function parseOfficeTime(text) {
 	if (!text || isPlaceholder(text)) return ''
 	return ['tba', 'tbd', 'tb', '待訂', '待定', 'non'].includes(placeholderKey(text)) ? '' : text
