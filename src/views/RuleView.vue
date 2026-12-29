@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ChevronDown, ChevronsDownUp, ChevronsUpDown, Copy, FileDown, Mail, Phone, SearchX, Star } from '@lucide/vue'
+import { ChevronDown, ChevronsDownUp, ChevronsUpDown, FileDown, SearchX, Star } from '@lucide/vue'
 import { findRule, findDept, hasRuleSelection, ruleRoutePath, ruleDisplayName, splitRuleName, sortRuleCourses, useRuleList, useRuleDetail, useEnrollCourses, CROSS_DEPT_BADGE_CLASS, DEFAULT_ID } from '@/lib/rule'
 import { conflictingCourses, favoriteCourseId } from '@/lib/course'
 import { formatTermLabel } from '@/lib/term'
@@ -9,7 +9,6 @@ import { useEnrollTime } from '@/lib/enroll-time'
 import { useFavorite } from '@/lib/favorite'
 import { useRuleFavorite, resyncRuleFavorite, countRuleFavorites, RULE_FAVORITE_MAX } from '@/lib/rule-favorite'
 import { useLocalRef } from '@/lib/storage'
-import { schoolTel, spaceText } from '@/lib/utils'
 import { rulePageMeta, NOT_FOUND_META } from '@/config/page-meta'
 import { setPageMeta } from '@/lib/meta'
 import { sendPageView } from '@/lib/analytics'
@@ -25,6 +24,7 @@ import SectionCard from '@/components/SectionCard.vue'
 import HintList from '@/components/HintList.vue'
 import SponsorAd from '@/components/SponsorAd.vue'
 import RemarkText from '@/components/RemarkText.vue'
+import ContactButtons from '@/components/ContactButtons.vue'
 import CourseRow from '@/components/CourseRow.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -168,11 +168,9 @@ const guide_categories = computed(() => toCategories(detail.value?.guide, select
 const contact = computed(() => {
 	const [dept_name, staff_name, ext, email] = (detail.value?.contact || []).map(value => (value || '').trim())
 	if (!dept_name && !staff_name && !ext && !email) return null
-	const tel = schoolTel(ext)
 	return {
 		name: [dept_name, staff_name].filter(Boolean).join(' '),
-		phone_href: tel.href,
-		phone_text: tel.text,
+		ext,
 		email
 	}
 })
@@ -180,15 +178,6 @@ const contact = computed(() => {
 const documents = computed(() => (detail.value?.document || [])
 	.map(item => ({ title: (item.title || '').trim(), url: (item.url || '').trim() }))
 	.filter(item => item.url))
-
-async function copyText(text, label) {
-	try {
-		await navigator.clipboard.writeText(text)
-		toast.success(spaceText(`已複製${label}`))
-	} catch {
-		toast.error(spaceText(`${label}複製失敗`))
-	}
-}
 
 const remarks = computed(() => (detail.value?.remark || [])
 	.map(text => (text || '').trim())
@@ -383,26 +372,7 @@ watch(() => route.path, () => {
 
 						<SectionCard v-if="contact" title="承辦人" :section-class="SECTION_CLASS" :title-class="TITLE_CLASS" :card-class="`${CARD_CLASS} flex flex-col gap-3 p-4 text-sm`">
 							<p v-if="contact.name" class="break-words">{{ contact.name }}</p>
-							<div class="flex flex-wrap gap-2">
-								<div class="flex max-w-full">
-									<Button as="a" variant="outline" size="sm" class="min-w-0 rounded-r-none" :href="contact.phone_href">
-										<Phone />
-										<span class="truncate">{{ contact.phone_text }}</span>
-									</Button>
-									<Button variant="outline" size="sm" class="-ml-px rounded-l-none px-2" aria-label="複製電話" @click="copyText(contact.phone_text, '電話')">
-										<Copy />
-									</Button>
-								</div>
-								<div v-if="contact.email" class="flex max-w-full">
-									<Button as="a" variant="outline" size="sm" class="min-w-0 rounded-r-none" :href="`mailto:${contact.email}`">
-										<Mail />
-										<span class="truncate">{{ contact.email }}</span>
-									</Button>
-									<Button variant="outline" size="sm" class="-ml-px rounded-l-none px-2" aria-label="複製 E-mail" @click="copyText(contact.email, 'E-mail')">
-										<Copy />
-									</Button>
-								</div>
-							</div>
+							<ContactButtons :ext="contact.ext" :email="contact.email" />
 						</SectionCard>
 
 						<SectionCard v-if="documents.length" title="檔案下載" :section-class="SECTION_CLASS" :title-class="TITLE_CLASS" :card-class="`${CARD_CLASS} flex flex-wrap gap-2 p-4 text-sm`">

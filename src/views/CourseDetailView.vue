@@ -5,7 +5,7 @@ import { UsersRound, BookCheck, Clock, CalendarClock, Info, ChevronRight } from 
 import TeacherIcon from '@/components/icons/TeacherIcon.vue'
 import { getCourseDetail, getSimilarCourses, getCachedSimilarCourses } from '@/api/course'
 import { formatCourseTime, formatCourseTimes, formatSectionRange, courseIdFromRoute, getCourseBasic, getCourseMap, formatLimit, formatDeptClass, courseGradeClass, teacherName, hasRemark, isNoFixedTime, isBlockCourse, isAltCourse, conflictingCourses } from '@/lib/course'
-import { parseSchedule } from '@/lib/schedule-format'
+import { parseOfficeTime, parseSchedule } from '@/lib/schedule-format'
 import { termIdFromCourseId, formatTermLabel, getStoredTermList } from '@/lib/term'
 import { useLatestRequest } from '@/lib/loader'
 import { loadErrorInfo } from '@/lib/report'
@@ -27,6 +27,7 @@ import DefinitionRow from '@/components/DefinitionRow.vue'
 import InlineLoading from '@/components/InlineLoading.vue'
 import SponsorAd from '@/components/SponsorAd.vue'
 import SectionCard from '@/components/SectionCard.vue'
+import ContactButtons from '@/components/ContactButtons.vue'
 
 const route = useRoute()
 const { favorite_ids } = useFavorite()
@@ -36,7 +37,7 @@ const detail_loading = ref(false)
 const load_error = ref(null)
 const course = ref(null)
 const detail = ref([])
-const office_time = ref([])
+const teacher_info = ref([])
 const schedule = ref([])
 const similar_courses = ref([])
 const similar_open = ref(false)
@@ -79,7 +80,7 @@ const has_other_year = computed(() =>
 )
 
 const has_extra = computed(() =>
-	detail.value.length > 0 || office_time.value.length > 0 || schedule.value.length > 0
+	detail.value.length > 0 || schedule.value.length > 0 || teacher_info.value.some(teacher => teacher.office_time)
 )
 
 const has_limit = computed(() => course.value?.max != null && course.value?.min != null)
@@ -147,7 +148,7 @@ async function loadDetail(id, isLatest) {
 		if (!isLatest()) return false
 		if (data.course) course.value = { ...course.value, ...data.course }
 		detail.value = data.detail || []
-		office_time.value = data.office_time || []
+		teacher_info.value = (data.teacher_info || []).map(teacher => ({ ...teacher, office_time: parseOfficeTime(teacher.office_time) }))
 		schedule.value = data.schedule || []
 		if (course.value) loading.value = false
 		return true
@@ -201,7 +202,7 @@ async function load(id = courseIdFromRoute(route.params.short_term_id, route.par
 	last_load_failure = null
 	load_error.value = null
 	detail.value = []
-	office_time.value = []
+	teacher_info.value = []
 	schedule.value = []
 	similar_courses.value = []
 	similar_open.value = false
@@ -407,11 +408,23 @@ watch([() => course.value?.id, favorite_ids], ([id]) => {
 			</template>
 		</p>
 
-		<SectionCard v-if="office_time.length" title="Office Hours" :card="false">
+		<SectionCard v-if="teacher_info.length" title="授課老師" :card="false">
 			<div class="-mx-4 flex flex-col divide-y rounded-none border-y bg-color-1 sm:mx-0 sm:rounded-lg sm:border">
-				<div v-for="([teacher, time], index) in office_time" :key="index" class="flex flex-col items-start gap-0.5 p-4 text-sm">
-					<span class="font-medium">{{ teacher }}</span>
-					<span class="whitespace-pre-line text-color-6">{{ (time || '').trim() || '未提供時間' }}</span>
+				<div v-for="teacher in teacher_info" :key="teacher.name" class="flex flex-col gap-2 p-4 text-sm">
+					<div class="flex items-baseline gap-2">
+						<span class="shrink-0 font-medium">{{ teacher.name }}</span>
+						<span v-if="teacher.dept" class="text-xs text-color-6">{{ teacher.dept }}</span>
+					</div>
+					<div class="flex flex-col gap-0.5">
+						<span class="text-xs text-color-6">Office time</span>
+						<span v-if="teacher.office_time" class="whitespace-pre-line wrap-anywhere">{{ teacher.office_time }}</span>
+						<span v-else class="text-color-6">未填寫</span>
+					</div>
+					<div class="flex flex-col gap-0.5">
+						<span class="text-xs text-color-6">聯絡方式</span>
+						<ContactButtons v-if="teacher.ext || teacher.email" class="mt-1" :ext="teacher.ext" :email="teacher.email" />
+						<span v-else class="text-color-6">未提供</span>
+					</div>
 				</div>
 			</div>
 		</SectionCard>

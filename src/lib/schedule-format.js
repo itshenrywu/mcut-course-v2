@@ -6,9 +6,18 @@ const SCHEDULE_FIELDS = ['date', 'start_section', 'end_section', 'hour', 'teache
 
 const CONTENT_FIELDS = ['progress', 'homework', 'content', 'remark']
 
+function placeholderKey(text) {
+	return text.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu, '')
+}
+
 function isPlaceholder(text) {
-	const key = text.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu, '')
-	return ['', '無', 'na', 'none', 'no', 'x', '0'].includes(key)
+	return ['', '無', 'na', 'none', 'no', 'x', '0'].includes(placeholderKey(text))
+}
+
+// TBA 類只在 Office time 當成沒填, 教學進度表寫 TBA 可能是內容真的待定
+export function parseOfficeTime(text) {
+	if (!text || isPlaceholder(text)) return ''
+	return ['tba', 'tbd', 'tb', '待訂', '待定', 'non'].includes(placeholderKey(text)) ? '' : text
 }
 
 function formatScheduleDate({ date, start_section, end_section }) {
